@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+:root {
+  /* Light mode raw palette: warm rag paper & archival linen */
+  --paper-canvas-light: #faf7f2;
+  --paper-surface-light: #ffffff;
+  --paper-mat-light: #f2ede4;
+  --paper-elevated-light: #ebe4d8;
+  --ink-primary-light: #1e1b18;
+  --ink-secondary-light: #655e56;
+  --ink-muted-light: #8e857b;
+  --border-hairline-light: #e2dbd0;
+  --border-strong-light: #cfc5b7;
+  --accent-terra-light: #9e4a2b;
+  --accent-terra-soft-light: #f5e6df;
+  --accent-print-light: #355e43;
+  --accent-print-soft-light: #e3efe6;
+  --accent-maybe-light: #8f611c;
+  --accent-maybe-soft-light: #f6ecd9;
+  --accent-warn-light: #9a3b26;
+  --accent-warn-soft-light: #f9e5e0;
+
+  /* Dark mode raw palette: exact #121212 matte charcoal darkroom */
+  --paper-canvas-dark: #121212;
+  --paper-surface-dark: #1a1918;
+  --paper-mat-dark: #211f1d;
+  --paper-elevated-dark: #2a2725;
+  --ink-primary-dark: #f2ede6;
+  --ink-secondary-dark: #a69e94;
+  --ink-muted-dark: #787067;
+  --border-hairline-dark: #2c2926;
+  --border-strong-dark: #3d3935;
+  --accent-terra-dark: #d9825b;
+  --accent-terra-soft-dark: #32211a;
+  --accent-print-dark: #7cb08c;
+  --accent-print-soft-dark: #1c2c21;
+  --accent-maybe-dark: #deb068;
+  --accent-maybe-soft-dark: #2f2618;
+  --accent-warn-dark: #e28672;
+  --accent-warn-soft-dark: #331e1a;
+
+  /* Fallback tokens for older browsers without light-dark() */
+  --bg-canvas: var(--paper-canvas-light);
+  --bg-surface: var(--paper-surface-light);
+  --bg-mat: var(--paper-mat-light);
+  --bg-elevated: var(--paper-elevated-light);
+  --ink-primary: var(--ink-primary-light);
+  --ink-secondary: var(--ink-secondary-light);
+  --ink-muted: var(--ink-muted-light);
+  --border-hairline: var(--border-hairline-light);
+  --border-strong: var(--border-strong-light);
+  --accent-terra: var(--accent-terra-light);
+  --accent-terra-soft: var(--accent-terra-soft-light);
+  --accent-print: var(--accent-print-light);
+  --accent-print-soft: var(--accent-print-soft-light);
+  --accent-maybe: var(--accent-maybe-light);
+  --accent-maybe-soft: var(--accent-maybe-soft-light);
+  --accent-warn: var(--accent-warn-light);
+  --accent-warn-soft: var(--accent-warn-soft-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg-canvas: var(--paper-canvas-dark);
+    --bg-surface: var(--paper-surface-dark);
+    --bg-mat: var(--paper-mat-dark);
+    --bg-elevated: var(--paper-elevated-dark);
+    --ink-primary: var(--ink-primary-dark);
+    --ink-secondary: var(--ink-secondary-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --border-hairline: var(--border-hairline-dark);
+    --border-strong: var(--border-strong-dark);
+    --accent-terra: var(--accent-terra-dark);
+    --accent-terra-soft: var(--accent-terra-soft-dark);
+    --accent-print: var(--accent-print-dark);
+    --accent-print-soft: var(--accent-print-soft-dark);
+    --accent-maybe: var(--accent-maybe-dark);
+    --accent-maybe-soft: var(--accent-maybe-soft-dark);
+    --accent-warn: var(--accent-warn-dark);
+    --accent-warn-soft: var(--accent-warn-soft-dark);
+  }
+
+  /* Modern CSS light-dark() driven directly by computed color-scheme */
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(var(--paper-canvas-light), var(--paper-canvas-dark));
+    --bg-surface: light-dark(var(--paper-surface-light), var(--paper-surface-dark));
+    --bg-mat: light-dark(var(--paper-mat-light), var(--paper-mat-dark));
+    --bg-elevated: light-dark(var(--paper-elevated-light), var(--paper-elevated-dark));
+    --ink-primary: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
+    --ink-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --border-hairline: light-dark(var(--border-hairline-light), var(--border-hairline-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --accent-terra: light-dark(var(--accent-terra-light), var(--accent-terra-dark));
+    --accent-terra-soft: light-dark(var(--accent-terra-soft-light), var(--accent-terra-soft-dark));
+    --accent-print: light-dark(var(--accent-print-light), var(--accent-print-dark));
+    --accent-print-soft: light-dark(var(--accent-print-soft-light), var(--accent-print-soft-dark));
+    --accent-maybe: light-dark(var(--accent-maybe-light), var(--accent-maybe-dark));
+    --accent-maybe-soft: light-dark(var(--accent-maybe-soft-light), var(--accent-maybe-soft-dark));
+    --accent-warn: light-dark(var(--accent-warn-light), var(--accent-warn-dark));
+    --accent-warn-soft: light-dark(var(--accent-warn-soft-light), var(--accent-warn-soft-dark));
+  }
+
+  /* MANDATORY per Modern Web Guidance: keep base declaration light dark and sync <meta name="color-scheme"> */
+  color-scheme: light dark;
+  accent-color: var(--accent-terra);
+  scrollbar-color: var(--border-strong) var(--bg-canvas);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-canvas);
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+.font-tech {
+  font-family: var(--font-mono);
+}
+
+/* Tactile paper mat board around photographs */
+.photo-mat {
+  background-color: var(--bg-mat);
+  border: 1px solid var(--border-hairline);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 10px 28px -12px rgba(0, 0, 0, 0.14);
+}
+
+/* Stacked card illusion when burst duplicates sit behind primary frame */
+.stack-card-shadow {
+  position: relative;
+}
+.stack-card-shadow::before,
+.stack-card-shadow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  pointer-events: none;
+  z-index: 0;
+}
+.stack-card-shadow::before {
+  transform: translate(6px, 6px);
+  opacity: 0.65;
+}
+.stack-card-shadow::after {
+  transform: translate(11px, 11px);
+  opacity: 0.35;
+}
+
+/* Native <dialog> scroll containment & backdrop styling per Modern Web Guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-hairline);
+  padding: 0;
+  max-width: min(94vw, 1240px);
+  max-height: 92vh;
+  margin: auto;
+  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.42);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(12, 11, 10, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+/* Clean keyboard keycap pill */
+.kbd-cap {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1;
+  padding: 0.22rem 0.42rem;
+  border-radius: 0.3rem;
+  background-color: var(--bg-mat);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

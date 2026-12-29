@@ -1,0 +1,23 @@
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node dependencies & build output (rebuilt automatically by start_windows.bat / start.sh)
+frontend/node_modules/
+frontend/dist/
+node_modules/
+
+# Local SQLite curation database, preview caches, generated sample roll & personal exports
+data/
+exports/
+sample_photos/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

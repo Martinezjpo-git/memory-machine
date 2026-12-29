@@ -1,0 +1,90 @@
+{
+  "app_name": "Memory Machine",
+  "version": "1.0.0",
+  "print_presets": [
+    {
+      "id": "4x6",
+      "label": "4 × 6″",
+      "subtitle": "Classic Darkroom Print",
+      "width_in": 6.0,
+      "height_in": 4.0,
+      "aspect_ratio": 1.5,
+      "auto_rotate_to_photo": true,
+      "recommended_dpi": 300,
+      "min_safe_dpi": 180
+    },
+    {
+      "id": "5x7",
+      "label": "5 × 7″",
+      "subtitle": "Editorial & Tabletop Frame",
+      "width_in": 7.0,
+      "height_in": 5.0,
+      "aspect_ratio": 1.4,
+      "auto_rotate_to_photo": true,
+      "recommended_dpi": 300,
+      "min_safe_dpi": 180
+    },
+    {
+      "id": "8x10",
+      "label": "8 × 10″",
+      "subtitle": "Gallery Wall Print",
+      "width_in": 10.0,
+      "height_in": 8.0,
+      "aspect_ratio": 1.25,
+      "auto_rotate_to_photo": true,
+      "recommended_dpi": 300,
+      "min_safe_dpi": 200
+    },
+    {
+      "id": "square",
+      "label": "8 × 8″ Square",
+      "subtitle": "Square Album & Grid",
+      "width_in": 8.0,
+      "height_in": 8.0,
+      "aspect_ratio": 1.0,
+      "auto_rotate_to_photo": false,
+      "recommended_dpi": 300,
+      "min_safe_dpi": 180
+    },
+    {
+      "id": "photobook_spread",
+      "label": "Photobook Spread",
+      "subtitle": "16 × 10″ Layflat Panoramic",
+      "width_in": 16.0,
+      "height_in": 10.0,
+      "aspect_ratio": 1.6,
+      "auto_rotate_to_photo": false,
+      "recommended_dpi": 250,
+      "min_safe_dpi": 165
+    }
+  ],
+  "target_count_presets": [24, 50, 100, null],
+  "supported_extensions": {
+    "standard": [".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp"],
+    "heif": [".heic", ".heif"],
+    "raw": [".arw", ".nef", ".dng", ".cr2", ".cr3", ".raf", ".orf", ".rw2", ".pef"]
+  },
+  "clustering": {
+    "moment_gap_hours": 3.5,
+    "trip_gap_hours": 36.0,
+    "gps_split_distance_km": 25.0,
+    "burst_window_seconds": 60,
+    "burst_hamming_threshold": 11,
+    "exact_dup_window_seconds": 900,
+    "exact_dup_hamming_threshold": 5
+  },
+  "quality_thresholds": {
+    "blur_laplacian_min": 65.0,
+    "sharp_laplacian_good": 150.0,
+    "heavy_crop_area_loss_ratio": 0.22
+  },
+  "export_defaults": {
+    "jpeg_quality": 94,
+    "dpi": 300,
+    "color_profile": "sRGB",
+    "apply_confirmed_crop": true,
+    "generate_contact_sheet_pdf": true,
+    "generate_csv_manifest": true,
+    "generate_project_backup_json": true
+  }
+}
